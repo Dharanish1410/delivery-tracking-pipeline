@@ -15,8 +15,8 @@ def delivery_summary():
     @task
     def summarize():
         c = Consumer({
-            "bootstrap.servers": "kafka:9092",
-            "group.id": "airflow-summary-erode",
+            "bootstrap.servers": "172.20.0.3:9092",
+            "group.id": "airflow-summary-172-20-0-3",
             "auto.offset.reset": "earliest",
         })
         c.subscribe(["delivery-tracking"])
