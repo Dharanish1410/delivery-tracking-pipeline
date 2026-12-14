@@ -15,15 +15,15 @@ def delivery_summary():
     @task
     def summarize():
         c = Consumer({
-            "bootstrap.servers": "kafka:29092",
-            "group.id": "airflow-summary",
+            "bootstrap.servers": "kafka:9092",
+            "group.id": "airflow-summary-erode",
             "auto.offset.reset": "earliest",
         })
         c.subscribe(["delivery-tracking"])
         counts = Counter()
-        deadline = time.time() + 30
+        deadline = time.time() + 15
         while time.time() < deadline:
-            msg = c.poll(2.0)
+            msg = c.poll(1.0)
             if msg is None or msg.error():
                 continue
             counts[json.loads(msg.value())["status"]] += 1
